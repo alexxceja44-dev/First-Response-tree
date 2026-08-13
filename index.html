@@ -27,12 +27,6 @@ img, video { max-width:100%; }
 .zoom { position:fixed; inset:0; z-index:200; background:rgba(8,12,40,.93); display:flex;
         align-items:center; justify-content:center; padding:40px 28px; cursor:zoom-out; }
 
-/* Video tiles */
-.clip { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
-.clip-fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-                 text-align:center; padding:20px; }
-.clip-fallback span { font:700 20px/1.2 'Big Shoulders Display',sans-serif; text-transform:uppercase; color:#5b68ad; }
-
 /* The mosaic on Our Work is built from however many photos exist. */
 #work-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
 #work-grid > div { position:relative; aspect-ratio:4/3; min-width:0; }
@@ -47,10 +41,6 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
   /* Two up on a phone. Left to auto-fit the 232px cap gives a single column
      under ~400px, which turns the strip into five screens of scrolling. */
   #home-strip { grid-template-columns:repeat(2,1fr); }
-
-  /* the home split (sticky video + services) stacks on a phone */
-  .home-split { grid-template-columns:1fr !important; }
-  .home-split > div:first-child { position:static !important; max-width:340px; margin:0 auto; }
 
   /* The header wrapped to five rows on a phone and pushed the hero off
      screen. Tighten it, and drop the nav's call button — the fixed bar at
@@ -444,30 +434,19 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
     <div style="font:500 clamp(16px,2.2vw,22px)/1.3 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#b4121a">Tree trimming, removal, &amp; clearing</div>
   </div>
 
-  <div class="home-split" style="max-width:1240px;margin:0 auto;padding:52px 28px 56px;display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:44px;align-items:start">
-    <div style="background:#000;border:1px solid #d5d9ef;position:sticky;top:96px">
-      <div id="home-video" style="position:relative;aspect-ratio:9/16;background:#0c1233;display:flex;align-items:center;justify-content:center;overflow:hidden">
-        <video class="clip" data-clip="home" playsinline muted loop preload="metadata" hidden></video><div class="clip-fallback" data-for="home"><span>Video coming soon</span></div>
-      </div>
-      <div style="padding:12px 14px 14px;background:#fff;border-top:4px solid #b4121a">
-        <div style="font:700 20px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199">See the crew work</div>
-        <div style="font:300 15px/1.5 Oswald,sans-serif;color:#6b7290">Limestone County &amp; surrounding</div>
-      </div>
-    </div>
-    <div style="text-align:left">
+  <div style="max-width:1240px;margin:0 auto;padding:52px 28px 56px;text-align:left">
     <div style="font:500 14px/1 Oswald,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b4121a">What we do</div>
     <h2 style="margin:10px 0 8px;font:800 clamp(34px,4.4vw,52px)/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199">Trimming, removal &amp; clearing</h2>
     <div style="width:120px;height:4px;background:#b4121a;margin:0 0 22px"></div>
     <p style="margin:0 0 30px;max-width:620px;font:300 18px/1.6 Oswald,sans-serif;color:#4b5270">No price list — every tree and every acre is its own job. Call either number and we will tell you straight.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:16px;text-align:left">
-      <div style="flex:1 1 250px;max-width:none;border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Tree trimming &amp; pruning</div><div style="font:300 16px/1.6 Oswald,sans-serif">Off the roof, off the drive, off the line. Cut so the tree keeps growing right.</div></div>
-      <div style="flex:1 1 250px;max-width:none;border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Tree removal</div><div style="font:300 16px/1.6 Oswald,sans-serif">Leaners and dead oaks over the house, rigged down in pieces from the bucket.</div></div>
-      <div style="flex:1 1 250px;max-width:none;border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Stump grinding</div><div style="font:300 16px/1.6 Oswald,sans-serif">Ground flat so you can mow straight over it next weekend.</div></div>
-      <div style="flex:1 1 250px;max-width:none;border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Storm damage &amp; cleanup</div><div style="font:300 16px/1.6 Oswald,sans-serif">Limbs off the roof, the drive opened back up after the wind quits.</div></div>
-      <div style="flex:1 1 250px;max-width:none;border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Land &amp; lot clearing</div><div style="font:300 16px/1.6 Oswald,sans-serif">Brush, saplings and dead timber off the lot so you can build or graze.</div></div>
-      <div style="flex:1 1 250px;max-width:none;border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Brush hogging &amp; mowing</div><div style="font:300 16px/1.6 Oswald,sans-serif">Overgrown pasture or vacant lot mowed back to something you can walk.</div></div>
-      <div style="flex:1 1 250px;max-width:none;border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Grapple &amp; skid steer</div><div style="font:300 16px/1.6 Oswald,sans-serif">Piles moved and loaded out without tearing up your yard.</div></div>
-    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;text-align:left">
+      <div style="border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Tree trimming &amp; pruning</div><div style="font:300 16px/1.6 Oswald,sans-serif">Off the roof, off the drive, off the line. Cut so the tree keeps growing right.</div></div>
+      <div style="border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Tree removal</div><div style="font:300 16px/1.6 Oswald,sans-serif">Leaners and dead oaks over the house, rigged down in pieces from the bucket.</div></div>
+      <div style="border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Stump grinding</div><div style="font:300 16px/1.6 Oswald,sans-serif">Ground flat so you can mow straight over it next weekend.</div></div>
+      <div style="border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Storm damage &amp; cleanup</div><div style="font:300 16px/1.6 Oswald,sans-serif">Limbs off the roof, the drive opened back up after the wind quits.</div></div>
+      <div style="border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Land &amp; lot clearing</div><div style="font:300 16px/1.6 Oswald,sans-serif">Brush, saplings and dead timber off the lot so you can build or graze.</div></div>
+      <div style="border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Brush hogging &amp; mowing</div><div style="font:300 16px/1.6 Oswald,sans-serif">Overgrown pasture or vacant lot mowed back to something you can walk.</div></div>
+      <div style="border:1px solid #d5d9ef;border-top:5px solid #0c2199;padding:18px"><div style="font:700 23px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:7px">Grapple &amp; skid steer</div><div style="font:300 16px/1.6 Oswald,sans-serif">Piles moved and loaded out without tearing up your yard.</div></div>
     </div>
   </div>
 
@@ -545,7 +524,7 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
 <section class="page" data-page="work" hidden>
 <div>
   <div style="background:#0c2199;padding:44px 28px;text-align:center">
-    <div style="font:500 14px/1 Oswald,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#96a4f0">Photos &amp; video</div>
+    <div style="font:500 14px/1 Oswald,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#96a4f0">Photos</div>
     <h1 style="margin:10px 0 8px;font:800 clamp(38px,5vw,60px)/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff">Our work</h1>
     
   </div>
@@ -559,56 +538,6 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
       <div style="font:300 16px/1.5 Oswald,sans-serif;color:#6b7290">Click any photo to see it full size.</div>
     </div>
     <div id="work-grid"></div>
-  </div>
-
-  <div style="background:#f1f3fb;border-top:1px solid #d5d9ef;padding:44px 28px 50px">
-    <div style="max-width:1240px;margin:0 auto">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px">
-        <div>
-          <h2 style="margin:0 0 6px;font:800 34px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199">Job videos</h2>
-          <div style="width:100px;height:4px;background:#b4121a"></div>
-        </div>
-        <div style="font:300 16px/1.5 Oswald,sans-serif;color:#6b7290;max-width:380px;text-align:right">Straight off the phone — trees coming down, brush going in the grapple.</div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
-        <div style="background:#000;border:1px solid #d5d9ef">
-          <div style="position:relative;aspect-ratio:9/16;background:#0c1233;display:flex;align-items:center;justify-content:center;overflow:hidden">
-            <video class="clip" data-clip="1" playsinline muted loop preload="metadata" hidden></video><div class="clip-fallback" data-for="1"><span>Video coming soon</span></div>
-          </div>
-          <div style="padding:12px 14px 14px;background:#fff;border-top:4px solid #0c2199">
-            <div style="font:700 20px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199">Takedown over the shop</div>
-            <div style="font:300 15px/1.5 Oswald,sans-serif;color:#6b7290">Groesbeck · Limestone County</div>
-          </div>
-        </div>
-        <div style="background:#000;border:1px solid #d5d9ef">
-          <div style="position:relative;aspect-ratio:9/16;background:#0c1233;display:flex;align-items:center;justify-content:center;overflow:hidden">
-            <video class="clip" data-clip="2" playsinline muted loop preload="metadata" hidden></video><div class="clip-fallback" data-for="2"><span>Video coming soon</span></div>
-          </div>
-          <div style="padding:12px 14px 14px;background:#fff;border-top:4px solid #b4121a">
-            <div style="font:700 20px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199">Grapple loading brush</div>
-            <div style="font:300 15px/1.5 Oswald,sans-serif;color:#6b7290">Franklin · Robertson County</div>
-          </div>
-        </div>
-        <div style="background:#000;border:1px solid #d5d9ef">
-          <div style="position:relative;aspect-ratio:9/16;background:#0c1233;display:flex;align-items:center;justify-content:center;overflow:hidden">
-            <video class="clip" data-clip="3" playsinline muted loop preload="metadata" hidden></video><div class="clip-fallback" data-for="3"><span>Video coming soon</span></div>
-          </div>
-          <div style="padding:12px 14px 14px;background:#fff;border-top:4px solid #0c2199">
-            <div style="font:700 20px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199">Pasture knocked back</div>
-            <div style="font:300 15px/1.5 Oswald,sans-serif;color:#6b7290">Centerville · Leon County</div>
-          </div>
-        </div>
-        <div style="background:#000;border:1px solid #d5d9ef">
-          <div style="position:relative;aspect-ratio:9/16;background:#0c1233;display:flex;align-items:center;justify-content:center;overflow:hidden">
-            <video class="clip" data-clip="4" playsinline muted loop preload="metadata" hidden></video><div class="clip-fallback" data-for="4"><span>Video coming soon</span></div>
-          </div>
-          <div style="padding:12px 14px 14px;background:#fff;border-top:4px solid #b4121a">
-            <div style="font:700 20px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199">Stump grinder working</div>
-            <div style="font:300 15px/1.5 Oswald,sans-serif;color:#6b7290">Mexia · Limestone County</div>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div style="background:#fff;padding:40px 28px;text-align:center;border-top:1px solid #d5d9ef">

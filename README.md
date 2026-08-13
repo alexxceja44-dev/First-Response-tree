@@ -1,22 +1,22 @@
 # First Response Tree & Land Services — website
 
-The day-to-day manual: adding photos and videos, changing the wording, and
-looking after the quote form.
+The day-to-day manual: adding photos, changing the wording, and looking after
+the quote form.
 
 **If the site isn't online yet, read `HANDOFF.md` first** — that covers signing
 up for hosting and getting it on the internet.
 
 Plain HTML, CSS and one small JavaScript file. No build step, no framework,
-nothing to install. Whatever is sitting in the `photos/` and `videos/` folders
-is what shows up on the site.
+nothing to install. Whatever is sitting in the `photos/` folder is what shows
+up on the site.
 
 ---
 
-## The short version: how to add photos and videos
+## The short version: how to add photos
 
-1. Get your files into the right **format** — JPG for photos, MP4 for videos.
-2. Give them the right **name** — `job-01.jpg`, `video-1.mp4`, and so on.
-3. Put them in the `photos/` or `videos/` folder.
+1. Get your photos into the right **format** — JPG.
+2. Give them the right **name** — `job-01.jpg`, `job-02.jpg`, and so on.
+3. Put them in the `photos/` folder.
 4. Re-upload the site (see "Publishing your changes" at the bottom).
 
 There is no code to edit.
@@ -25,13 +25,12 @@ There is no code to edit.
 
 ## Step 1 — Formats
 
-Photos and videos straight off a phone usually **will not work** on a website
-until they're converted:
+Photos straight off a phone usually **will not work** on a website until
+they're converted:
 
 | What you've probably got | Works on a website? | What to do |
 |---|---|---|
 | `.heic` photos (iPhone default) | **No** — browsers can't open HEIC | Convert to JPG |
-| `.MOV` videos (iPhone default) | **Unreliable**, and usually far too big | Convert to MP4, shrink |
 | Screenshots, 4–5 MB `.png` | Yes, but very slow to load | Shrink to under 1 MB |
 | `.jpg` under 1 MB | Yes, perfect | Just rename it |
 
@@ -48,18 +47,6 @@ Whichever is easiest:
   Windows: open in Photos → *Save as* → JPG.
 - **In a browser.** [cloudconvert.com](https://cloudconvert.com/heic-to-jpg) —
   drop the files in, download JPGs. Free for a handful at a time.
-
-### Turning `.MOV` videos into MP4
-
-Use [cloudconvert.com/mov-to-mp4](https://cloudconvert.com/mov-to-mp4) — free,
-nothing to install. Before hitting convert, open the wrench/settings icon:
-
-- **Video codec:** H.264
-- **Resolution:** 1080p, or 720p to make it smaller — still looks good on a phone
-- **CRF / quality:** 26
-
-That takes a 60 MB clip down to roughly 8 MB. Aim for **under 15 MB and under
-30 seconds** per clip. Long clips make people give up before they load.
 
 ### Shrinking big photos
 
@@ -89,22 +76,6 @@ If you skip from `job-02` to `job-07`, the site stops looking after `job-02`.
 
 `.jpg`, `.jpeg`, `.png` and `.webp` all work. `.heic` does not.
 
-### `videos/`
-
-| File name | Where it shows up |
-|---|---|
-| `vertical.mp4` | the tall clip on the home page — plays by itself when someone scrolls to it |
-| `video-1.mp4` | captioned "Takedown over the shop" — Groesbeck, Limestone County |
-| `video-2.mp4` | captioned "Grapple loading brush" — Franklin, Robertson County |
-| `video-3.mp4` | captioned "Pasture knocked back" — Centerville, Leon County |
-| `video-4.mp4` | captioned "Stump grinder working" — Mexia, Limestone County |
-
-Portrait/vertical clips fit these slots best. Any slot with no file just reads
-"Video coming soon", so the page still looks finished — add them whenever.
-
-Those four captions are examples, not real jobs. To change one, open
-`index.html` in any text editor, search for the caption text, and type over it.
-
 ---
 
 ## Changing the wording
@@ -132,7 +103,7 @@ They're written two ways — `19799068627` in the tap-to-call links and
 The "Or send us a photo" panel is wired to **Netlify Forms**. Someone fills it
 in, the message lands in the Netlify dashboard, and they get sent to a
 thank-you page. It collects name, phone, address/county, a description, and
-photo or video attachments.
+photo attachments.
 
 **Netlify does not email you by default.** Turn it on:
 *Netlify → your project → Forms → Form notifications → Add notification →
@@ -166,12 +137,11 @@ index.html      the whole site — home, our work, service area, about, contact
 map.html        the service-area map (shown in a frame on two pages)
 thanks.html     what people see after sending the quote form
 assets/
-  site.js       page switching, photo gallery, video playback, the lightbox
+  site.js       page switching, photo gallery, the lightbox
   logo.png      crossed-chainsaws mark
   leaflet.js    the map library
   fonts/        Big Shoulders Display, Oswald, Barlow
 photos/         photos go here          <- you add files here
-videos/         videos go here          <- and here
 netlify.toml    hosting settings
 robots.txt      lets Google index the site
 ```
