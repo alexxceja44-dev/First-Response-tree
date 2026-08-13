@@ -44,6 +44,10 @@ img, video { max-width:100%; }
 a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offset:2px; }
 
 @media (max-width:760px) {
+  /* Two up on a phone. Left to auto-fit the 232px cap gives a single column
+     under ~400px, which turns the strip into five screens of scrolling. */
+  #home-strip { grid-template-columns:repeat(2,1fr); }
+
   /* the home split (sticky video + services) stacks on a phone */
   .home-split { grid-template-columns:1fr !important; }
   .home-split > div:first-child { position:static !important; max-width:340px; margin:0 auto; }
@@ -479,7 +483,6 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
         <div style="position:relative;aspect-ratio:3/4"><img class="slot" data-slot="c3" data-pool="1" alt="Job photo" hidden></div>
         <div style="position:relative;aspect-ratio:3/4"><img class="slot" data-slot="c4" data-pool="1" alt="Job photo" hidden></div>
         <div style="position:relative;aspect-ratio:3/4"><img class="slot" data-slot="c5" data-pool="1" alt="Job photo" hidden></div>
-        <div style="position:relative;aspect-ratio:3/4"><img class="slot" data-slot="c6" data-pool="1" alt="Job photo" hidden></div>
       </div>
       <a href="#work" data-go="work" style="display:inline-block;margin-top:26px;background:#0c2199;color:#fff;padding:14px 26px;text-decoration:none;font:600 15px/1 Oswald,sans-serif;letter-spacing:.13em;text-transform:uppercase">See more photos →</a>
     </div>
