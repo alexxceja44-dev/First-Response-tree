@@ -2,16 +2,11 @@
   publish = "."
   command = ""
 
-# Photos and videos are fingerprint-free filenames the owner overwrites in
-# place, so they get a short cache. Fonts and code never change under the same
-# name, so they get a long one.
+# Photos are fingerprint-free filenames the owner overwrites in place, so
+# they get a short cache. Fonts and code never change under the same name,
+# so they get a long one.
 [[headers]]
   for = "/photos/*"
-  [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
-
-[[headers]]
-  for = "/videos/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
 

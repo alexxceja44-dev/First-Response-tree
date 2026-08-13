@@ -103,8 +103,7 @@ The padlock/HTTPS is set up automatically. Nothing else to do.
 
 ## Updating photos later
 
-The site shows whatever is in the `photos` and `videos` folders. To add a job
-photo:
+The site shows whatever is in the `photos` folder. To add a job photo:
 
 1. Put the new photo in the `photos` folder on your computer, named
    `job-03.jpg` (then `job-04.jpg`, and so on — see `README.md` for the naming
@@ -132,13 +131,10 @@ itself in about a minute. Worth doing if you plan to post photos often.
 - **The site is yours.** Everything is a plain file in that folder. No company
   can lock you out of it, raise the price on you, or hold it hostage. Any web
   developer can pick it up and work on it.
-- **Right now it has three real photos on it** — the equipment lineup and two
-  shots of the big oak takedown. Everywhere else that a photo or video is
-  missing, the site quietly closes the gap instead of showing a broken box, so
-  it looks finished either way. Add more whenever you get around to it.
-- **The four job videos have placeholder captions** ("Takedown over the shop",
-  Groesbeck, etc.). If your clips are of something else, `README.md` explains
-  how to change the wording.
+- **The job gallery is already filled in** with real photos. Wherever a photo
+  is still missing, the site quietly closes the gap instead of showing a
+  broken box, so it looks finished either way. Add more whenever you get
+  around to it.
 - **Your phone numbers, email and service area are already on every page.**
   Check them before you hand the address out — `README.md` says where to
   change them.

@@ -1,8 +1,8 @@
 /* First Response Tree & Land Services — site behaviour.
  *
- * Everything here is driven by what is actually sitting in /photos and
- * /videos. Drop a file in with the right name and it shows up; leave it out
- * and the slot quietly removes itself. No config file to edit. */
+ * Everything here is driven by what is actually sitting in /photos. Drop a
+ * file in with the right name and it shows up; leave it out and the slot
+ * quietly removes itself. No config file to edit. */
 
 (function () {
   'use strict';
@@ -32,7 +32,6 @@
       about: 'About Us — First Response Tree & Land Services',
       contact: 'Get a Quote — First Response Tree & Land Services'
     })[page];
-    syncClips();
   }
 
   window.addEventListener('hashchange', function () {
@@ -152,62 +151,6 @@
     }
   }
 
-  /* -------------------------------------------------------------- videos */
-
-  var CLIP_FILES = {
-    home: 'videos/vertical',
-    '1': 'videos/video-1',
-    '2': 'videos/video-2',
-    '3': 'videos/video-3',
-    '4': 'videos/video-4'
-  };
-  var VIDEO_EXTS = ['mp4', 'webm', 'MP4', 'mov', 'MOV'];
-
-  function loadClip(el, key) {
-    var base = CLIP_FILES[key], i = 0;
-    (function next() {
-      if (i >= VIDEO_EXTS.length) return;              // leave the fallback up
-      el.src = base + '.' + VIDEO_EXTS[i++];
-      el.onerror = next;
-      el.onloadedmetadata = function () {
-        el.onerror = null;
-        el.hidden = false;
-        el.controls = true;
-        var fb = document.querySelector('.clip-fallback[data-for="' + key + '"]');
-        if (fb) fb.remove();
-        if (key === 'home') watchScroll(el); else hoverPlay(el);
-      };
-      el.load();
-    })();
-  }
-
-  // The tall home clip plays itself while it is on screen.
-  function watchScroll(el) {
-    if (!('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.muted = true; var p = en.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else { en.target.pause(); }
-      });
-    }, { threshold: 0.35 }).observe(el);
-  }
-
-  function hoverPlay(el) {
-    el.addEventListener('mouseenter', function () {
-      el.muted = true;
-      var p = el.play(); if (p && p.catch) p.catch(function () {});
-    });
-    el.addEventListener('mouseleave', function () { el.pause(); });
-  }
-
-  // Pause anything playing on a page the visitor just left.
-  function syncClips() {
-    document.querySelectorAll('video.clip').forEach(function (v) {
-      var page = v.closest('[data-page]');
-      if (page && page.hidden && !v.paused) v.pause();
-    });
-  }
-
   /* ------------------------------------------------------------ lightbox */
 
   function initZoom() {
@@ -257,9 +200,6 @@
     initZoom();
     initForms();
     findJobPhotos().then(fillPhotos);
-    document.querySelectorAll('video.clip').forEach(function (el) {
-      loadClip(el, el.getAttribute('data-clip'));
-    });
   }
 
   if (document.readyState === 'loading') {
