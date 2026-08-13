@@ -48,21 +48,29 @@
 
   var EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
   var MAX_PHOTOS = 60;      // hard stop so a typo can never loop forever
-  var GIVE_UP_AFTER = 4;    // consecutive empty numbers that end the scan
+  var GIVE_UP_AFTER = 3;    // consecutive empty numbers that end the scan
+
+  // The extension the folder actually turned out to use. Every miss costs one
+  // request per extension tried, so once we know the answer we stop guessing
+  // past the end of the run — that is the difference between a handful of
+  // 404s and several dozen on a phone.
+  var knownExt = null;
 
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
-  // Resolve to the first extension that actually loads, or null.
-  function probeImage(base) {
+  // Resolve to the first extension that actually loads, or null. Pass
+  // onlyKnown once we are past the last photo, to keep the tail cheap.
+  function probeImage(base, onlyKnown) {
+    var exts = (onlyKnown && knownExt) ? [knownExt] : EXTS;
     return new Promise(function (resolve) {
       var i = 0;
       (function next() {
-        if (i >= EXTS.length) return resolve(null);
-        var url = base + '.' + EXTS[i++];
+        if (i >= exts.length) return resolve(null);
+        var ext = exts[i++];
         var img = new Image();
-        img.onload = function () { resolve(url); };
+        img.onload = function () { knownExt = knownExt || ext; resolve(base + '.' + ext); };
         img.onerror = next;
-        img.src = url;
+        img.src = base + '.' + ext;
       })();
     });
   }
@@ -73,9 +81,9 @@
 
     function batch() {
       if (n > MAX_PHOTOS || misses >= GIVE_UP_AFTER) return Promise.resolve(found);
-      var jobs = [];
+      var jobs = [], tail = misses > 0;
       for (var k = 0; k < 6 && n <= MAX_PHOTOS; k++, n++) {
-        jobs.push(probeImage('photos/job-' + pad(n)));
+        jobs.push(probeImage('photos/job-' + pad(n), tail));
       }
       return Promise.all(jobs).then(function (urls) {
         urls.forEach(function (u) {
@@ -104,7 +112,14 @@
     var strip = Array.prototype.slice.call(document.querySelectorAll('.slot[data-pool]'))
       .filter(function (el) { return /^c\d$/.test(el.getAttribute('data-slot')); });
     strip.forEach(function (el, i) {
-      if (photos[i]) { el.src = photos[i]; el.hidden = false; }
+      if (photos[i]) {
+        // The strip sits well below the fold, so let the browser defer these
+        // until the visitor actually scrolls down to them.
+        el.loading = 'lazy';
+        el.decoding = 'async';
+        el.src = photos[i];
+        el.hidden = false;
+      }
       else if (el.parentNode) { el.parentNode.remove(); }
     });
 
@@ -114,6 +129,8 @@
       probeImage('photos/owner').then(function (url) {
         url = url || photos[photos.length - 1];
         if (url) {
+          owner.loading = 'lazy';
+          owner.decoding = 'async';
           owner.src = url;
           owner.alt = 'The crew at First Response Tree and Land Services';
           owner.hidden = false;

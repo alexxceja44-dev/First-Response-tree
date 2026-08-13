@@ -15,6 +15,13 @@
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
 
+# Broad rule first, then the font rule below overrides it — fonts are the one
+# thing here that is safe to pin for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
 [[headers]]
   for = "/assets/fonts/*"
   [headers.values]
