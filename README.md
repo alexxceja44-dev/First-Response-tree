@@ -115,6 +115,25 @@ The free plan covers 100 submissions a month.
 It asks for name, email, phone, address/county, what needs doing, and photos.
 Only name and email have to be filled in.
 
+### About the photo attachments
+
+A photo straight off a phone is 3–5 MB, which is slow to send on the signal
+you get out on a county road and much bigger than anyone needs to look at a
+tree. So the site **shrinks each photo in the sender's browser before it goes
+anywhere** — a 5 MB photo lands as roughly 300 KB, with no visible difference
+on screen. Nothing is installed and nothing is uploaded twice.
+
+- Up to **4 photos** per message. Past that it keeps the first 4 and says so.
+- **Video is not accepted.** Clips off a phone are 20–60 MB and will not go
+  through a form. Anyone who picks one gets told to text it to the number
+  instead, right there on the page, rather than sending it into a void.
+- The little line under the picker shows what is attached and how big it is,
+  so the sender can see it worked.
+
+If quote requests ever outgrow the free plan's monthly allowance, the fix is
+either Netlify's paid Forms tier or pointing the form at a free service like
+Formspree — the form markup would barely change.
+
 ---
 
 ## If you change the web address

@@ -173,24 +173,115 @@
 
   /* ---------------------------------------------------------------- form */
 
+  var MAX_UPLOADS = 4;
+  var MAX_EDGE = 1600;       // longest side, in px, after shrinking
+  var JPEG_QUALITY = 0.82;
+  var CALL = '(979) 906-8627';
+
+  function readable(bytes) {
+    return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB'
+                            : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+  }
+
+  // A photo straight off a phone is 3-5 MB. That is slow to send on the kind
+  // of signal you get out on a county road, and far bigger than anyone needs
+  // to look at a tree. Redraw it at a sane size before it leaves the device.
+  function shrink(file) {
+    return new Promise(function (resolve) {
+      if (!/^image\//.test(file.type)) return resolve(file);
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var scale = Math.min(1, MAX_EDGE / Math.max(img.width, img.height));
+        if (scale === 1 && file.size < 600000) return resolve(file);
+        try {
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale) || img.width;
+          c.height = Math.round(img.height * scale) || img.height;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(function (blob) {
+            if (!blob || blob.size >= file.size) return resolve(file);
+            var name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+            try {
+              resolve(new File([blob], name, { type: 'image/jpeg' }));
+            } catch (err) {           // older browsers: no File constructor
+              blob.name = name;
+              resolve(blob);
+            }
+          }, 'image/jpeg', JPEG_QUALITY);
+        } catch (err) { resolve(file); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+
   function initForms() {
     document.querySelectorAll('.quote-form').forEach(function (form) {
       var input = form.querySelector('input[type="file"]');
       var list = form.querySelector('.file-list');
+      var busy = false;
+
+      function say(msg, warn) {
+        if (!list) return;
+        list.textContent = msg;
+        list.style.color = warn ? '#b4121a' : '#0c2199';
+      }
+
       if (input && list) {
         input.addEventListener('change', function () {
-          var n = input.files ? input.files.length : 0;
-          list.textContent = n ? n + (n === 1 ? ' file attached' : ' files attached') : '';
+          if (busy) return;
+          var picked = Array.prototype.slice.call(input.files || []);
+          if (!picked.length) { say(''); return; }
+
+          // Video is the one thing that will not fit through the form. Say so
+          // out loud rather than letting the send fail after they walk away.
+          var videos = picked.filter(function (f) { return /^video\//.test(f.type); });
+          var photos = picked.filter(function (f) { return !/^video\//.test(f.type); });
+          var trimmed = photos.length > MAX_UPLOADS;
+          photos = photos.slice(0, MAX_UPLOADS);
+
+          busy = true;
+          say('Getting photos ready\u2026');
+
+          Promise.all(photos.map(shrink)).then(function (files) {
+            try {
+              var dt = new DataTransfer();
+              files.forEach(function (f) { dt.items.add(f); });
+              input.files = dt.files;
+            } catch (err) { /* keep the originals; the note below still shows */ }
+
+            busy = false;
+            var total = files.reduce(function (n, f) { return n + f.size; }, 0);
+            var msg = files.length
+              ? files.length + (files.length === 1 ? ' photo' : ' photos') +
+                ' attached (' + readable(total) + ')'
+              : '';
+            if (trimmed) msg += ' \u2014 first ' + MAX_UPLOADS + ' only';
+            if (videos.length) {
+              say((msg ? msg + '. ' : '') +
+                  'Video is too big to send here \u2014 text it to ' + CALL + '.', true);
+            } else {
+              say(msg);
+            }
+          }).catch(function () {
+            busy = false;
+            say('Could not read those photos. Try again, or text them to ' + CALL + '.', true);
+          });
         });
       }
-      form.addEventListener('submit', function () {
+
+      form.addEventListener('submit', function (e) {
+        if (busy) {
+          e.preventDefault();
+          say('Still getting the photos ready \u2014 one second.', true);
+          return;
+        }
         var btn = form.querySelector('button[type="submit"]');
-        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
       });
     });
-
-    // Netlify redirects to /thanks/ after a successful post.
-    if (location.pathname.indexOf('/thanks') === 0) return;
   }
 
   /* ---------------------------------------------------------------- boot */

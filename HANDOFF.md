@@ -75,10 +75,14 @@ and put in `first-response-tree`. Now it's
 
 ## Turn on quote emails — don't skip this
 
-The "Or send us a photo" form on the site collects name, phone, location, a
-description and photos of the tree. **Netlify will not email you until you tell
-it to.** Without this step, quote requests pile up in the dashboard where
-nobody looks at them.
+The "Or send us a photo" form on the site collects name, email, phone,
+location, a description, and up to four photos of the tree. **Netlify will not
+email you until you tell it to.** Without this step, quote requests pile up in
+the dashboard where nobody looks at them.
+
+(The photos get shrunk automatically on the sender's phone before they send,
+so they arrive fast and small. Video is not accepted — anyone who tries gets
+told to text it to you instead.)
 
 1. In your Netlify project, click **Forms**
 2. **Form notifications → Add notification → Email notification**
