@@ -43,7 +43,9 @@ The site works right away at a free address like
 looks better on a truck door and on a business card.
 
 Buy one at **Cloudflare**, **Porkbun** or **Namecheap** — about $12/year.
-Then follow "Getting your own web address" below.
+Buy it on your own account. Then follow "Getting your own web address" below
+— there is a file to update as well as the Netlify setting, and shared links
+will have no preview photo until you do.
 
 ### 3. A GitHub account — optional
 
@@ -90,14 +92,76 @@ the spam folder the first time.
 
 ## Getting your own web address
 
-Once you've bought the domain:
+`first-response-tree.netlify.app` works fine. A real address like
+`firstresponsetree.com` looks better on a truck door, on a card, and when
+somebody reads it out over the phone. About **$12/year**.
 
-1. In Netlify: **Domain management → Add a domain**
-2. Type in the domain you bought
-3. Netlify shows you a few settings to copy into the site where you bought it
-4. Wait — usually under an hour, sometimes a few hours
+### Picking the name
 
-The padlock/HTTPS is set up automatically. Nothing else to do.
+- **`.com` if you can get it.** It is what people type by reflex.
+- **Short and sayable.** You will be reading it out over the phone and
+  painting it on a truck. `firstresponsetree.com` beats
+  `first-response-tree-and-land-services-llc.com`.
+- **No hyphens or numbers.** They get lost in speech — nobody hears the dash.
+- Check it is free at any registrar's search box before settling on it.
+
+### Buying it
+
+Use **Cloudflare**, **Porkbun** or **Namecheap** — all about $12/year.
+Avoid the registrars that advertise $0.99 for the first year and then renew
+at $40.
+
+Three things to get right at checkout, all of which bite people later:
+
+- **Buy it on your own account**, with your own email and card. The domain is
+  the one piece of this that is genuinely hard to move if it ends up in
+  someone else's name.
+- **Turn on auto-renew.** A lapsed domain is the single most common way a
+  small business loses its website — and someone else can buy it out from
+  under you.
+- **Turn on WHOIS privacy** (usually free). Without it your name, home
+  address and phone go into a public database that spammers scrape.
+
+### Connecting it to Netlify
+
+1. In your Netlify project: **Domain management → Add a domain**
+2. Type the domain you bought and follow the prompts
+3. Netlify gives you one of two options:
+   - **Use Netlify DNS** (easier) — it shows you 4 nameservers to paste into
+     the registrar where you bought the domain
+   - **Keep your registrar's DNS** — it shows you an A record and a CNAME to
+     add there instead
+4. Wait. Usually under an hour, occasionally up to a day.
+5. Once it goes green, set it as the **primary domain** and switch on
+   **Force HTTPS**. That makes the old `.netlify.app` address redirect to the
+   real one instead of both being live at once.
+
+The padlock/HTTPS certificate is issued automatically and renews itself.
+Nothing to pay for and nothing to remember.
+
+### Then update the files — don't skip this
+
+A few lines in the site have to name the domain in full: the address Google
+treats as the official one, and the preview card that shows up when the site
+gets shared on Facebook or in a text message. Until you set it, **shared
+links will show no photo.**
+
+In the website folder, run:
+
+```
+python3 set-domain.py firstresponsetree.com
+```
+
+(Use your real domain, obviously. On a Mac, open Terminal, type `cd `, drag
+the website folder onto the window, press enter, then paste the command.)
+
+**No terminal? Do it by hand instead.** Open `index.html`, `robots.txt` and
+`sitemap.xml` in any text editor and use Find & Replace: find
+`YOURDOMAIN.com`, replace with your domain. 13 spots across the three files.
+
+Then re-upload the folder to Netlify. To check it worked, paste your address
+into <https://www.opengraph.xyz> — you should see the equipment photo and the
+business name.
 
 ---
 

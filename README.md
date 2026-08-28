@@ -112,6 +112,18 @@ submissions pile up where nobody sees them.
 
 The free plan covers 100 submissions a month.
 
+It asks for name, email, phone, address/county, what needs doing, and photos.
+Only name and email have to be filled in.
+
+---
+
+## If you change the web address
+
+The site names its own address in a few places — the one Google treats as
+official, and the preview card that appears when someone shares the link on
+Facebook or by text. Run `python3 set-domain.py yourdomain.com` in the
+website folder, then re-upload. `HANDOFF.md` covers it in full.
+
 ---
 
 ## Publishing your changes
@@ -133,6 +145,7 @@ Either way, **keep the folder on your computer** — it's the master copy.
 ```
 HANDOFF.md      how to get the site online (read that first)
 README.md       this file
+set-domain.py   points the site at your web address once you buy one
 index.html      the whole site — home, our work, service area, about, contact
 map.html        the service-area map (shown in a frame on two pages)
 thanks.html     what people see after sending the quote form
@@ -144,6 +157,7 @@ assets/
 photos/         photos go here          <- you add files here
 netlify.toml    hosting settings
 robots.txt      lets Google index the site
+sitemap.xml     lists the pages for Google
 ```
 
 ---
