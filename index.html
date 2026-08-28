@@ -44,11 +44,6 @@ img, video { max-width:100%; }
 .quote-form input:focus, .quote-form textarea:focus { outline:2px solid #0c2199; outline-offset:1px; }
 .quote-form button:hover { background:#8f0e15; }
 .quote-form input:invalid:not(:placeholder-shown) { border-color:#b4121a; }
-/* The photo picker's real input was display:none, which took it out of the tab
-   order entirely. Keep it focusable and draw the ring on the label instead. */
-.quote-form .file-input { position:absolute; width:1px; height:1px; opacity:0; }
-.quote-form .file-drop:focus-within { outline:3px solid #b4121a; outline-offset:2px; }
-.quote-form .file-drop:hover { border-color:#0c2199; }
 a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offset:2px; }
 
 @media (max-width:760px) {
@@ -501,7 +496,7 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
   <div id="getquote" style="background:#0c2199;padding:44px 28px;text-align:center;scroll-margin-top:80px">
     <div style="font:500 14px/1 Oswald,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#96a4f0">Fastest way</div>
     <h2 style="margin:10px 0 8px;font:800 clamp(38px,5vw,60px)/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff">Get a quote</h2>
-    <p style="margin:0 auto;max-width:600px;font:300 18px/1.6 Oswald,sans-serif;color:#c3cbf3">Call either number, or send a photo of the tree and we will call you back.</p>
+    <p style="margin:0 auto;max-width:600px;font:300 18px/1.6 Oswald,sans-serif;color:#c3cbf3">Call either number, or text a photo of the tree and we will call you back.</p>
   </div>
 
   <div style="max-width:1240px;margin:0 auto;padding:46px 28px 54px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:44px;align-items:start">
@@ -517,9 +512,9 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
       </div>
     </div>
 
-    <form class="quote-form" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thanks.html" style="border-top:6px solid #b4121a;background:#f1f3fb;padding:26px;text-align:left"><input type="hidden" name="form-name" value="quote"><p hidden><label>Leave this empty: <input name="bot-field"></label></p>
-      <div style="font:700 30px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:3px">Or send us a photo</div>
-      <div style="font:300 16px/1.5 Oswald,sans-serif;margin-bottom:20px">A picture of the tree tells us more than a paragraph.</div>
+    <form class="quote-form" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" style="border-top:6px solid #b4121a;background:#f1f3fb;padding:26px;text-align:left"><input type="hidden" name="form-name" value="quote"><p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+      <div style="font:700 30px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:3px">Or send us a message</div>
+      <div style="font:300 16px/1.5 Oswald,sans-serif;margin-bottom:20px">Tell us what is going on and we will call you back.</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
         <label for="q1-name" style="display:block"><span style="display:block;font:500 12.5px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c2199;margin-bottom:6px">Name<span aria-hidden="true" style="color:#b4121a">*</span></span><input type="text" id="q1-name" name="name" placeholder="First and last" required style="width:100%;border:1px solid #c3c9e6;background:#fff;padding:12px;font:300 16.5px Oswald,sans-serif;color:#1a2145"></label>
         <label for="q1-email" style="display:block"><span style="display:block;font:500 12.5px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c2199;margin-bottom:6px">Email<span aria-hidden="true" style="color:#b4121a">*</span></span><input type="email" id="q1-email" name="email" placeholder="you@example.com" required style="width:100%;border:1px solid #c3c9e6;background:#fff;padding:12px;font:300 16.5px Oswald,sans-serif;color:#1a2145"></label>
@@ -527,7 +522,7 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
       </div>
       <label for="q1-location" style="display:block;margin-top:14px"><span style="display:block;font:500 12.5px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c2199;margin-bottom:6px">Address or county</span><input type="text" id="q1-location" name="location" placeholder="Road, town, or just the county" style="width:100%;border:1px solid #c3c9e6;background:#fff;padding:12px;font:300 16.5px Oswald,sans-serif;color:#1a2145"></label>
       <label for="q1-message" style="display:block;margin-top:14px"><span style="display:block;font:500 12.5px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c2199;margin-bottom:6px">What needs doing</span><textarea rows="3" id="q1-message" name="message" placeholder="Dead oak leaning over the shop, about 60 foot" style="width:100%;border:1px solid #c3c9e6;background:#fff;padding:12px;font:300 16.5px Oswald,sans-serif;color:#1a2145;resize:vertical"></textarea></label>
-      <label class="file-drop" for="q1-photos" style="display:block;position:relative;margin-top:14px;border:2px dashed #c3c9e6;background:#fff;padding:22px;text-align:center;cursor:pointer"><div style="font:500 14.5px/1.25 Oswald,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#0c2199">Add photos of the tree</div><div style="font:300 15px/1.45 Oswald,sans-serif;margin-top:4px">Up to 4 \u2014 tap to pick from your phone</div><input class="file-input" type="file" id="q1-photos" name="photos" accept="image/*" multiple><div class="file-list" style="font:300 14px/1.5 Oswald,sans-serif;color:#0c2199;margin-top:8px"></div></label>
+      <div style="margin-top:14px;border:2px solid #c3c9e6;background:#fff;padding:18px;text-align:center"><div style="font:500 14.5px/1.25 Oswald,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#0c2199">Got a photo of the tree?</div><div style="font:300 15px/1.45 Oswald,sans-serif;margin-top:5px">A picture tells us more than a paragraph — text one to <a href="sms:+19799068627" style="font-weight:500;color:#b4121a;text-decoration:none;white-space:nowrap">(979)-906-8627</a></div></div>
       <div style="margin-top:10px;font:300 13.5px/1.5 Oswald,sans-serif;color:#6b7290"><span aria-hidden="true" style="color:#b4121a">*</span> Required. The rest helps but you can leave it blank.</div>
 <button type="submit" style="margin-top:18px;width:100%;border:0;background:#b4121a;color:#fff;padding:16px;font:700 22px/1 'Big Shoulders Display',sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer">Send it — we will call you back</button>
       <div style="margin-top:12px;font:300 15px/1.5 Oswald,sans-serif;color:#6b7290">Goes straight to us. We usually call back the same day.</div>
@@ -658,7 +653,7 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
   <div style="background:#0c2199;padding:44px 28px;text-align:center">
     <div style="font:500 14px/1 Oswald,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#96a4f0">Fastest way</div>
     <h1 style="margin:10px 0 8px;font:800 clamp(38px,5vw,60px)/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff">Get a quote</h1>
-    <p style="margin:0 auto;max-width:600px;font:300 18px/1.6 Oswald,sans-serif;color:#c3cbf3">Call either number, or send a photo of the tree and we will call you back.</p>
+    <p style="margin:0 auto;max-width:600px;font:300 18px/1.6 Oswald,sans-serif;color:#c3cbf3">Call either number, or text a photo of the tree and we will call you back.</p>
   </div>
 
   <div style="max-width:1240px;margin:0 auto;padding:46px 28px 54px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:44px;align-items:start">
@@ -675,9 +670,9 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
       </div>
     </div>
 
-    <form class="quote-form" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thanks.html" style="border-top:6px solid #b4121a;background:#f1f3fb;padding:26px"><input type="hidden" name="form-name" value="quote"><p hidden><label>Leave this empty: <input name="bot-field"></label></p>
-      <div style="font:700 30px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:3px">Or send us a photo</div>
-      <div style="font:300 16px/1.5 Oswald,sans-serif;margin-bottom:20px">A picture of the tree tells us more than a paragraph.</div>
+    <form class="quote-form" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" style="border-top:6px solid #b4121a;background:#f1f3fb;padding:26px"><input type="hidden" name="form-name" value="quote"><p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+      <div style="font:700 30px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#0c2199;margin-bottom:3px">Or send us a message</div>
+      <div style="font:300 16px/1.5 Oswald,sans-serif;margin-bottom:20px">Tell us what is going on and we will call you back.</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
         <label for="q2-name" style="display:block"><span style="display:block;font:500 12.5px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c2199;margin-bottom:6px">Name<span aria-hidden="true" style="color:#b4121a">*</span></span><input type="text" id="q2-name" name="name" placeholder="First and last" required style="width:100%;border:1px solid #c3c9e6;background:#fff;padding:12px;font:300 16.5px Oswald,sans-serif;color:#1a2145"></label>
         <label for="q2-email" style="display:block"><span style="display:block;font:500 12.5px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c2199;margin-bottom:6px">Email<span aria-hidden="true" style="color:#b4121a">*</span></span><input type="email" id="q2-email" name="email" placeholder="you@example.com" required style="width:100%;border:1px solid #c3c9e6;background:#fff;padding:12px;font:300 16.5px Oswald,sans-serif;color:#1a2145"></label>
@@ -685,7 +680,7 @@ a:focus-visible, button:focus-visible { outline:3px solid #b4121a; outline-offse
       </div>
       <label for="q2-location" style="display:block;margin-top:14px"><span style="display:block;font:500 12.5px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c2199;margin-bottom:6px">Address or county</span><input type="text" id="q2-location" name="location" placeholder="Road, town, or just the county" style="width:100%;border:1px solid #c3c9e6;background:#fff;padding:12px;font:300 16.5px Oswald,sans-serif;color:#1a2145"></label>
       <label for="q2-message" style="display:block;margin-top:14px"><span style="display:block;font:500 12.5px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c2199;margin-bottom:6px">What needs doing</span><textarea rows="3" id="q2-message" name="message" placeholder="Dead oak leaning over the shop, about 60 foot" style="width:100%;border:1px solid #c3c9e6;background:#fff;padding:12px;font:300 16.5px Oswald,sans-serif;color:#1a2145;resize:vertical"></textarea></label>
-      <label class="file-drop" for="q2-photos" style="display:block;position:relative;margin-top:14px;border:2px dashed #c3c9e6;background:#fff;padding:22px;text-align:center;cursor:pointer"><div style="font:500 14.5px/1.25 Oswald,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#0c2199">Add photos of the tree</div><div style="font:300 15px/1.45 Oswald,sans-serif;margin-top:4px">Up to 4 \u2014 tap to pick from your phone</div><input class="file-input" type="file" id="q2-photos" name="photos" accept="image/*" multiple><div class="file-list" style="font:300 14px/1.5 Oswald,sans-serif;color:#0c2199;margin-top:8px"></div></label>
+      <div style="margin-top:14px;border:2px solid #c3c9e6;background:#fff;padding:18px;text-align:center"><div style="font:500 14.5px/1.25 Oswald,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#0c2199">Got a photo of the tree?</div><div style="font:300 15px/1.45 Oswald,sans-serif;margin-top:5px">A picture tells us more than a paragraph — text one to <a href="sms:+19799068627" style="font-weight:500;color:#b4121a;text-decoration:none;white-space:nowrap">(979)-906-8627</a></div></div>
       <div style="margin-top:10px;font:300 13.5px/1.5 Oswald,sans-serif;color:#6b7290"><span aria-hidden="true" style="color:#b4121a">*</span> Required. The rest helps but you can leave it blank.</div>
 <button type="submit" style="margin-top:18px;width:100%;border:0;background:#b4121a;color:#fff;padding:16px;font:700 22px/1 'Big Shoulders Display',sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer">Send it — we will call you back</button>
       <div style="margin-top:12px;font:300 15px/1.5 Oswald,sans-serif;color:#6b7290">Goes straight to us. We usually call back the same day.</div>

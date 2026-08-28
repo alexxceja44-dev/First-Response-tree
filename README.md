@@ -102,8 +102,8 @@ They're written two ways — `19799068627` in the tap-to-call links and
 
 The "Or send us a photo" panel is wired to **Netlify Forms**. Someone fills it
 in, the message lands in the Netlify dashboard, and they get sent to a
-thank-you page. It collects name, phone, address/county, a description, and
-photo attachments.
+thank-you page. It collects name, email, phone, address/county, and what needs
+doing.
 
 **Netlify does not email you by default.** Turn it on:
 *Netlify → your project → Forms → Form notifications → Add notification →
@@ -115,24 +115,20 @@ The free plan covers 100 submissions a month.
 It asks for name, email, phone, address/county, what needs doing, and photos.
 Only name and email have to be filled in.
 
-### About the photo attachments
+### Photos of the tree
 
-A photo straight off a phone is 3–5 MB, which is slow to send on the signal
-you get out on a county road and much bigger than anyone needs to look at a
-tree. So the site **shrinks each photo in the sender's browser before it goes
-anywhere** — a 5 MB photo lands as roughly 300 KB, with no visible difference
-on screen. Nothing is installed and nothing is uploaded twice.
+The form does not take file attachments. Instead it tells people to **text a
+photo to (979) 906-8627**, and on a phone that number is tappable — it opens
+their messaging app already addressed to you.
 
-- Up to **4 photos** per message. Past that it keeps the first 4 and says so.
-- **Video is not accepted.** Clips off a phone are 20–60 MB and will not go
-  through a form. Anyone who picks one gets told to text it to the number
-  instead, right there on the page, rather than sending it into a void.
-- The little line under the picker shows what is attached and how big it is,
-  so the sender can see it worked.
+That is deliberate. Photos off a phone are 3–5 MB and videos are 20–60 MB,
+which is slow to send on the signal you get out on a county road and can quietly
+fail partway. A text always works, arrives instantly, and lands somewhere the
+owner already looks all day. It also keeps the site clear of the free plan's
+upload allowance entirely.
 
-If quote requests ever outgrow the free plan's monthly allowance, the fix is
-either Netlify's paid Forms tier or pointing the form at a free service like
-Formspree — the form markup would barely change.
+If the number ever changes, search `index.html` for `sms:+19799068627` as well
+as the visible number.
 
 ---
 
