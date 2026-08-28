@@ -173,13 +173,59 @@
 
   /* ---------------------------------------------------------------- form */
 
-  // Photos are not attached here any more — people text those straight to
-  // the business. All this does is stop a double-submit.
+  // Post the quote form in the background and swap the panel for a thank-you,
+  // rather than throwing the visitor onto a whole separate page. The form
+  // keeps action="/thanks.html" so that if this script never runs, the plain
+  // browser submit still lands somewhere sensible.
+  function panelMessage(form, title, body, tone) {
+    form.setAttribute('role', 'status');
+    form.setAttribute('aria-live', 'polite');
+    form.innerHTML =
+      '<div style="font:700 30px/1 \'Big Shoulders Display\',sans-serif;text-transform:uppercase;' +
+        'color:' + (tone === 'bad' ? '#b4121a' : '#0c2199') + ';margin-bottom:6px">' + title + '</div>' +
+      '<div style="font:300 16.5px/1.55 Oswald,sans-serif;color:#1a2145">' + body + '</div>';
+    form.style.textAlign = 'left';
+
+    // The panel shrinks from a tall form to two lines, so the page reflows out
+    // from under the reader and the message lands above the fold. Put it back
+    // on screen, clear of the sticky header, and move focus to it.
+    form.setAttribute('tabindex', '-1');
+    try { form.focus({ preventScroll: true }); } catch (err) { /* older browsers */ }
+    try {
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      form.scrollIntoView();
+    }
+  }
+
   function initForms() {
     document.querySelectorAll('.quote-form').forEach(function (form) {
-      form.addEventListener('submit', function () {
+      form.addEventListener('submit', function (e) {
+        // No fetch (very old browser) -> let the normal submit + thanks page run.
+        if (typeof fetch !== 'function' || typeof FormData !== 'function') return;
+        e.preventDefault();
+
         var btn = form.querySelector('button[type="submit"]');
         if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
+
+        var body = new URLSearchParams(new FormData(form)).toString();
+        fetch(form.getAttribute('data-post-to') || '/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          panelMessage(form, 'Thanks \u2014 we got it.',
+            'We usually call back the same day. If it cannot wait, call ' +
+            '<a href="tel:19799068627" style="font-weight:500;color:#b4121a;text-decoration:none;' +
+            'white-space:nowrap">(979)-906-8627</a>.');
+        }).catch(function () {
+          // Never swallow it: a lost quote request is a lost customer.
+          panelMessage(form, 'That did not send.',
+            'Something went wrong on our end. Call or text ' +
+            '<a href="tel:19799068627" style="font-weight:500;color:#b4121a;text-decoration:none;' +
+            'white-space:nowrap">(979)-906-8627</a> and we will pick it up from there.', 'bad');
+        });
       });
     });
   }

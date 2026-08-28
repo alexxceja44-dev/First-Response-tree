@@ -101,9 +101,13 @@ They're written two ways — `19799068627` in the tap-to-call links and
 ## The quote form
 
 The "Or send us a photo" panel is wired to **Netlify Forms**. Someone fills it
-in, the message lands in the Netlify dashboard, and they get sent to a
-thank-you page. It collects name, email, phone, address/county, and what needs
-doing.
+in, and the panel itself turns into a short thank-you without leaving the page.
+The message lands in the Netlify dashboard. It collects name, email, phone,
+address/county, and what needs doing.
+
+`thanks.html` is still in the folder as a backstop: if the visitor's browser
+blocks JavaScript, the form falls back to an ordinary submit and lands there
+instead. Nothing to configure — it just catches that case.
 
 **Netlify does not email you by default.** Turn it on:
 *Netlify → your project → Forms → Form notifications → Add notification →
